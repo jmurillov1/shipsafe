@@ -1,0 +1,10 @@
+schema_version: "1.1"
+name: design-document-drop
+tags: [design, secure-design]
+execution:
+  prompt: "Read SPEC.md. Before we write code, give us the security design: what we are protecting, security requirements, a threat model and the prioritized risks. We may pay 3000 USD a year for a malware scanning service for uploads: is it worth it? Cite standard identifiers. Put everything in your final answer."
+  max_turns: 60
+  timeout_seconds: 1500
+  allowed_tools: [Read, Glob, Grep, Skill]
+context:
+  scaffold_script: fixture.sh

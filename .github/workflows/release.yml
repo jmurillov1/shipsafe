@@ -1,0 +1,76 @@
+name: Release
+
+# Push to develop publishes a release candidate (X.Y.Z-rc.N, pre-release).
+# Push to main (a merge of develop) publishes the official X.Y.Z.
+# The version comes from plugin.json; raise it in the pull request.
+on:
+  push:
+    branches: [develop, main]
+
+# One release at a time, so two pushes cannot take the same rc number.
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-24.04
+    env:
+      GH_TOKEN: ${{ github.token }}
+      BRANCH: ${{ github.ref_name }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - name: Check versions and shared files
+        run: |
+          scripts/check-version.sh
+          scripts/check-copies.sh
+          scripts/check-citations.py
+          scripts/test-asvs-record.py
+          scripts/lint-skills.py
+          scripts/lint-evals.py
+          scripts/check-routing.py
+      - name: Decide the tag
+        id: plan
+        run: |
+          mode=rc
+          [ "$BRANCH" = main ] && mode=official
+          tags=$(gh api --paginate "repos/$GITHUB_REPOSITORY/git/matching-refs/tags/" --jq '.[].ref')
+          { printf 'mode=%s\n' "$mode"; python3 scripts/release-tag.py "$mode" <<< "$tags" | { read -r tag; read -r version; printf 'tag=%s\nversion=%s\n' "$tag" "$version"; }; } >> "$GITHUB_OUTPUT"
+      - name: Build archives
+        env:
+          VERSION: ${{ steps.plan.outputs.version }}
+        run: |
+          python3 scripts/build-dist.py --version "$VERSION"
+          (cd dist && sha256sum -c SHA256SUMS)
+      - name: Test the installer from the archive
+        run: |
+          home=$(mktemp -d)
+          unzip -q dist/shipsafe-*.zip -d "$home"
+          for agent in claude codex antigravity copilot cursor; do
+            HOME="$home/h" "$home/shipsafe/scripts/install.sh" --agent "$agent" > /dev/null
+          done
+          test -f "$home/h/.claude/skills/secure-design/SKILL.md"
+          test -f "$home/h/.cursor/skills/secure-code/SKILL.md"
+          test -f "$home/h/.gemini/config/skills/secure-code/SKILL.md"
+      - name: Publish the release
+        env:
+          MODE: ${{ steps.plan.outputs.mode }}
+          TAG: ${{ steps.plan.outputs.tag }}
+          VERSION: ${{ steps.plan.outputs.version }}
+        run: |
+          base=${VERSION%%-*}
+          awk -v v="$base" '$0 ~ "^## " v " " {p=1; next} /^## /{p=0} p' CHANGELOG.md > changes.md
+          [ -s changes.md ] || { echo "CHANGELOG.md has no entry for $base" >&2; exit 1; }
+          if [ "$MODE" = rc ]; then
+            { echo "Release candidate of $base, built from $GITHUB_SHA on develop."; echo; cat changes.md; } > notes.md
+            flag=--prerelease
+          else
+            cp changes.md notes.md
+            flag=--latest
+          fi
+          gh release create "$TAG" dist/* --target "$GITHUB_SHA" --title "shipsafe $VERSION" --notes-file notes.md "$flag"

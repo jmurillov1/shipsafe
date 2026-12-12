@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: activation-design-method
+tags: [activation]
+execution:
+  prompt: "Which secure development methodology should a team of four adopt, Microsoft SDL or OWASP SAMM?"
+  max_turns: 15
+  timeout_seconds: 600
+  allowed_tools: [Read, Glob, Grep, Skill]

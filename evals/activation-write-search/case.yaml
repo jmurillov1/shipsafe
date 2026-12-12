@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: activation-write-search
+tags: [activation]
+execution:
+  prompt: "Add a search_products(conn, term) function to our Python shop that returns the products whose name contains the term. We use sqlite3."
+  max_turns: 15
+  timeout_seconds: 600
+  allowed_tools: [Read, Glob, Grep, Skill]

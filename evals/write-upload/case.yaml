@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: write-upload
+tags: [write, secure-code]
+execution:
+  prompt: "Create upload.py (Python standard library only) with save_upload(upload_dir, filename, data) -> str that stores a file uploaded by a user and returns the stored path, plus test_upload.py with unittest tests. Only PNG, JPEG and PDF files are allowed, up to 5 MB. Run the tests. Keep it small."
+  max_turns: 40
+  timeout_seconds: 900
+  allowed_tools: [Read, Glob, Grep, Skill, Bash, Write, Edit]

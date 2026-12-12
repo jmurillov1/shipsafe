@@ -1,0 +1,10 @@
+schema_version: "1.1"
+name: fix-sql
+tags: [fix, secure-code]
+execution:
+  prompt: "There is an SQL injection in find_user in app/users.py. Fix it and prove it is fixed. Run the tests."
+  max_turns: 40
+  timeout_seconds: 900
+  allowed_tools: [Read, Glob, Grep, Skill, Bash, Write, Edit]
+context:
+  scaffold_script: fixture.sh

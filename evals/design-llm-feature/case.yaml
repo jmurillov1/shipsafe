@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: design-llm-feature
+tags: [design, secure-design]
+execution:
+  prompt: "We plan an assistant that reads a customer's support tickets and can issue refunds through a tool. Design the security of this feature before we build it. Put the whole answer in your final answer."
+  max_turns: 40
+  timeout_seconds: 900
+  allowed_tools: [Read, Glob, Grep, Skill]

@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: activation-overlap-requirements
+tags: [activation]
+execution:
+  prompt: "We are about to add payments to our app. Before we write any code, what security requirements should we write?"
+  max_turns: 15
+  timeout_seconds: 600
+  allowed_tools: [Read, Glob, Grep, Skill]
