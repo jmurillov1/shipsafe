@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: activation-overlap-pipeline
+tags: [activation]
+execution:
+  prompt: "Our delivery pipeline has no security checks. What should we add and in what order?"
+  max_turns: 15
+  timeout_seconds: 600
+  allowed_tools: [Read, Glob, Grep, Skill]

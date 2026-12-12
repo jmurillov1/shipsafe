@@ -1,0 +1,53 @@
+name: Build
+
+on:
+  pull_request:
+    branches: [develop, main]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    env:
+      GH_TOKEN: ${{ github.token }}
+      BASE: ${{ github.base_ref }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - name: Check versions and shared files
+        run: |
+          scripts/check-version.sh
+          scripts/check-copies.sh
+          scripts/check-citations.py
+          scripts/test-asvs-record.py
+          scripts/lint-skills.py
+          scripts/lint-evals.py
+          scripts/check-routing.py
+      - name: The version must not be released yet
+        run: |
+          mode=rc
+          [ "$BASE" = main ] && mode=official
+          tags=$(gh api --paginate "repos/$GITHUB_REPOSITORY/git/matching-refs/tags/" --jq '.[].ref')
+          python3 scripts/release-tag.py "$mode" <<< "$tags"
+      - name: Build archives
+        run: python3 scripts/build-dist.py
+      - name: Verify checksums
+        run: cd dist && sha256sum -c SHA256SUMS
+      - name: Test the installer from the archive
+        run: |
+          home=$(mktemp -d)
+          unzip -q dist/shipsafe-*.zip -d "$home"
+          for agent in claude codex antigravity copilot cursor; do
+            HOME="$home/h" "$home/shipsafe/scripts/install.sh" --agent "$agent" > /dev/null
+          done
+          test -f "$home/h/.claude/skills/secure-design/SKILL.md"
+          test -f "$home/h/.cursor/skills/secure-code/SKILL.md"
+          test -f "$home/h/.gemini/config/skills/secure-code/SKILL.md"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: shipsafe-dist
+          path: dist/
+          if-no-files-found: error

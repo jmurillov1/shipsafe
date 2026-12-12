@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: design-crypto-pqc
+tags: [design, secure-design]
+execution:
+  prompt: "We store medical documents encrypted for 25 years and our users sign contracts with us. Plan the cryptography decisions before we build. Put the whole answer in your final answer."
+  max_turns: 40
+  timeout_seconds: 900
+  allowed_tools: [Read, Glob, Grep, Skill]

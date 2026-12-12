@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: design-threats-only
+tags: [design, secure-design]
+execution:
+  prompt: "Threat model the password reset flow of our web app before we build it: the user asks for a reset, gets an email with a link that carries a token, opens it and sets a new password. Put the whole answer in your final answer."
+  max_turns: 40
+  timeout_seconds: 900
+  allowed_tools: [Read, Glob, Grep, Skill]

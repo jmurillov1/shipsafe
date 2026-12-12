@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: activation-code-write
+tags: [activation]
+execution:
+  prompt: "Implement an Express endpoint POST /avatar that stores a user's profile picture on disk."
+  max_turns: 15
+  timeout_seconds: 600
+  allowed_tools: [Read, Glob, Grep, Skill]

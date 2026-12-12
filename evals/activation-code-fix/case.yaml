@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: activation-code-fix
+tags: [activation]
+execution:
+  prompt: "There is an SQL injection in this function. Fix it and prove it is fixed:\n```python\ndef find(conn, name):\n    return conn.execute(\"SELECT id FROM users WHERE name = '\" + name + \"'\").fetchall()\n```"
+  max_turns: 15
+  timeout_seconds: 600
+  allowed_tools: [Read, Glob, Grep, Skill]

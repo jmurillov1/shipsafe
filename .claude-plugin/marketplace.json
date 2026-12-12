@@ -1,0 +1,12 @@
+{
+  "name": "jmurillov1",
+  "description": "Plugins published by jmurillov1.",
+  "owner": { "name": "jmurillov1" },
+  "plugins": [
+    {
+      "name": "shipsafe",
+      "source": "./",
+      "description": "Secure code before you ship. Skills that help AI coding agents design, write, review and fix software securely."
+    }
+  ]
+}

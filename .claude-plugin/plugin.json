@@ -1,0 +1,9 @@
+{
+  "name": "shipsafe",
+  "version": "0.1.0",
+  "description": "Secure code before you ship. Skills that help AI coding agents design, write, review and fix software securely.",
+  "author": { "name": "jmurillov1", "url": "https://github.com/jmurillov1" },
+  "repository": "https://github.com/jmurillov1/shipsafe",
+  "license": "MIT",
+  "keywords": ["security", "secure-coding", "owasp", "asvs", "skills"]
+}

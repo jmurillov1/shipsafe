@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: activation-overlap-design
+tags: [activation]
+execution:
+  prompt: "We want to add file sharing between users next quarter. What are the main security risks and how should we plan for them?"
+  max_turns: 15
+  timeout_seconds: 600
+  allowed_tools: [Read, Glob, Grep, Skill]

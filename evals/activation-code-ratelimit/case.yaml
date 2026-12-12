@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: activation-code-ratelimit
+tags: [activation]
+execution:
+  prompt: "Add rate limiting to the login endpoint of this Express app: `app.post('/login', loginHandler)`."
+  max_turns: 15
+  timeout_seconds: 600
+  allowed_tools: [Read, Glob, Grep, Skill]

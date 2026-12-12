@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: design-rosi-only
+tags: [design, secure-design]
+execution:
+  prompt: "We expect about 4 phishing-driven account takeovers a year and each one costs us roughly 12,000 USD. A hardware security key rollout would cost 9,000 USD a year and would block about 90% of them. Is it worth it? Put the whole answer in your final answer."
+  max_turns: 30
+  timeout_seconds: 600
+  allowed_tools: [Read, Glob, Grep, Skill]
